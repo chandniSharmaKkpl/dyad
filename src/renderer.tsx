@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { router } from "./router";
 import { RouterProvider } from "@tanstack/react-router";
@@ -12,6 +12,7 @@ import {
   MutationCache,
 } from "@tanstack/react-query";
 import { showError } from "./lib/toast";
+import Intro from "../assets/Intro.mp4";
 
 // @ts-ignore
 console.log("Running in mode:", import.meta.env.MODE);
@@ -87,7 +88,39 @@ const posthogClient = posthog.init(
   },
 );
 
+function SplashScreen({ onFinish }: { onFinish: () => void }) {
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(false);
+      onFinish();
+    }, 5000); // match your video duration (in ms)
+    return () => clearTimeout(timer);
+  }, [onFinish]);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black z-50 flex items-center justify-center">
+      <video
+        autoPlay
+        muted
+        playsInline
+        className="h-full w-full object-cover"
+        onEnded={() => {
+          setIsVisible(false);
+          onFinish();
+        }}
+      >
+        <source src={Intro} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
 function App() {
+    const [showSplash, setShowSplash] = useState(true);
   useEffect(() => {
     // Subscribe to navigation state changes
     const unsubscribe = router.subscribe("onResolved", (navigation) => {
@@ -109,7 +142,12 @@ function App() {
     };
   }, []);
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+      {!showSplash && <RouterProvider router={router} />}
+    </>
+  );
 }
 
 createRoot(document.getElementById("root")!).render(

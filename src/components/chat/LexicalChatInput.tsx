@@ -236,7 +236,7 @@ export function LexicalChatInput({
   onSubmit,
   onPaste,
   excludeCurrentApp,
-  placeholder = "Ask Dyad to build...",
+  placeholder = "Launch...",
   disabled = false,
 }: LexicalChatInputProps) {
   const { apps } = useLoadApps();

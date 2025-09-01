@@ -46,11 +46,13 @@ export function ProviderSettingsGrid() {
     error,
     isProviderSetup,
     refetch,
+    isProviderAvailable,
   } = useLanguageModelProviders();
 
   const { deleteProvider, isDeleting } = useCustomLanguageModelProvider();
 
   const handleProviderClick = (providerId: string) => {
+    if (!isProviderAvailable(providerId)) { return }
     navigate({
       to: providerSettingsRoute.id,
       params: { provider: providerId },
@@ -122,20 +124,17 @@ export function ProviderSettingsGrid() {
                       <span className="ml-3 text-sm font-medium text-green-500 bg-green-50 dark:bg-green-900/30 border border-green-500/50 dark:border-green-500/50 px-2 py-1 rounded-full">
                         Ready
                       </span>
+                    ) : !isProviderAvailable(provider.id) ? (
+                      <span className="ml-3 text-sm font-medium text-gray-500 bg-muted dark:bg-muted border border-green-500/50 dark:border-gray-500/50 px-2 py-1 rounded-full">
+                        Unavailable
+                      </span>
                     ) : (
                       <span className="text-sm text-gray-500 bg-gray-50 dark:bg-gray-900 dark:text-gray-300 px-2 py-1 rounded-full">
                         Needs Setup
                       </span>
                     )}
                   </CardTitle>
-                  <CardDescription>
-                    {provider.hasFreeTier && (
-                      <span className="text-blue-600 mt-2 dark:text-blue-400 text-sm font-medium bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded-full inline-flex items-center">
-                        <GiftIcon className="w-4 h-4 mr-1" />
-                        Free tier available
-                      </span>
-                    )}
-                  </CardDescription>
+
                 </CardHeader>
 
                 {isCustom && (

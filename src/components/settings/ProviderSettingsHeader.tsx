@@ -29,8 +29,8 @@ function getKeyButtonText({
 }) {
   if (isDyad) {
     return isConfigured
-      ? "Manage Dyad Pro Subscription"
-      : "Setup Dyad Pro Subscription";
+      ? "Manage Launch Pro Subscription"
+      : "Setup Launch Pro Subscription";
   }
   return isConfigured ? "Manage API Keys" : "Setup API Key";
 }
@@ -87,12 +87,6 @@ export function ProviderSettingsHeader({
                 : "Not Setup"}
           </span>
         </div>
-        {!isLoading && hasFreeTier && (
-          <span className="text-blue-600 mt-2 dark:text-blue-400 text-sm font-medium bg-blue-100 dark:bg-blue-900/30 px-2 py-1 rounded-full inline-flex items-center">
-            <GiftIcon className="w-4 h-4 mr-1" />
-            Free tier available
-          </span>
-        )}
       </div>
 
       {providerWebsiteUrl && !isLoading && (

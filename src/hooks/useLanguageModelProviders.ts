@@ -11,7 +11,11 @@ export function useLanguageModelProviders() {
   const queryResult = useQuery<LanguageModelProvider[], Error>({
     queryKey: ["languageModelProviders"],
     queryFn: async () => {
-      return ipcClient.getLanguageModelProviders();
+      const providers = await ipcClient.getLanguageModelProviders();
+      return providers.map((p) => ({
+        ...p,
+        available: p.id === "openrouter", 
+      }));
     },
   });
 
@@ -30,6 +34,15 @@ export function useLanguageModelProviders() {
     return false;
   };
 
+
+  const isProviderAvailable = (provider: string) => {
+  const providerData = queryResult.data?.find((p) => p.id === provider);
+    if (providerData?.available ) {
+      return true;
+    }
+    return false;
+  };
+
   const isAnyProviderSetup = () => {
     return cloudProviders.some((provider) => isProviderSetup(provider));
   };
@@ -38,5 +51,6 @@ export function useLanguageModelProviders() {
     ...queryResult,
     isProviderSetup,
     isAnyProviderSetup,
+    isProviderAvailable,
   };
 }

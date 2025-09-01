@@ -160,7 +160,7 @@ export function createDyadEngine(
             headers: {
               ...init.headers,
               ...(modifiedRequestId && {
-                "X-Dyad-Request-Id": modifiedRequestId,
+                "X-Launch-Request-Id": modifiedRequestId,
               }),
             },
             body: JSON.stringify(parsedBody),

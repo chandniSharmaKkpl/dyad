@@ -8,11 +8,12 @@ export function ImportAppButton() {
 
   return (
     <>
-      <div className="px-4 pb-1 flex justify-center">
+      <div className="px-4 pb-1 flex justify-center ">
         <Button
           variant="default"
           size="default"
           onClick={() => setIsDialogOpen(true)}
+          className="bg-icon-accent"
         >
           <Upload className="mr-2 h-4 w-4" />
           Import App

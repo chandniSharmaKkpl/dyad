@@ -100,8 +100,8 @@ export function SetupBanner() {
 
   if (itemsNeedAction.length === 0) {
     return (
-      <h1 className="text-6xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-gray-100 dark:to-gray-400 tracking-tight">
-        Build your dream app
+      <h1 className="text-5xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-gray-100 dark:to-gray-400 tracking-tight">
+        No Code. No Drag. Just Launch
       </h1>
     );
   }
@@ -125,7 +125,7 @@ export function SetupBanner() {
   return (
     <>
       <p className="text-xl text-zinc-700 dark:text-zinc-300 p-4">
-        Follow these steps and you'll be ready to start building with Dyad...
+        Follow these steps and you'll be ready to start building with Launch...
       </p>
       <div className={bannerClasses}>
         <Accordion
@@ -239,7 +239,7 @@ export function SetupBanner() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-blue-800 dark:text-blue-300">
-                        Setup Google Gemini API Key
+                        Setup API Key
                       </h4>
                       <p className="text-xs text-blue-600 dark:text-blue-400 flex items-center gap-1">
                         <GiftIcon className="w-3 h-3" />
@@ -264,10 +264,10 @@ export function SetupBanner() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-gray-800 dark:text-gray-300">
-                        Setup other AI providers
+                        Setup AI Provider
                       </h4>
                       <p className="text-xs text-gray-600 dark:text-gray-400">
-                        OpenAI, Anthropic, OpenRouter and more
+                        Enter API Key
                       </p>
                     </div>
                   </div>
@@ -343,7 +343,7 @@ function NodeInstallButton({
     case "finished-checking":
       return (
         <div className="mt-3 text-sm text-red-600 dark:text-red-400">
-          Node.js not detected. Closing and re-opening Dyad usually fixes this.
+          Node.js not detected. Closing and re-opening Launch usually fixes this.
         </div>
       );
     default:

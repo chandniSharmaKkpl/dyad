@@ -245,7 +245,9 @@ function SidebarTrigger({
           }}
           {...props}
         >
-          <Menu className="size-5" />
+         <Menu
+            className={`size-5 text-icon-accent transition-colors`}
+          />
           <span className="sr-only">Toggle Menu</span>
         </Button>
       </TooltipTrigger>

@@ -178,7 +178,7 @@ export function ModelPicker() {
                       <DropdownMenuItem
                         className={
                           selectedModel.provider === "auto" &&
-                          selectedModel.name === model.apiName
+                            selectedModel.name === model.apiName
                             ? "bg-secondary"
                             : ""
                         }
@@ -201,7 +201,7 @@ export function ModelPicker() {
                           <div className="flex items-center gap-1.5">
                             {isSmartAutoEnabled && (
                               <span className="text-[10px] bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 bg-[length:200%_100%] animate-[shimmer_5s_ease-in-out_infinite] text-white px-1.5 py-0.5 rounded-full font-medium">
-                                Dyad Pro
+                                Launch Pro
                               </span>
                             )}
                             {model.tag && (
@@ -255,42 +255,54 @@ export function ModelPicker() {
                       {provider?.name} Models
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    {models.map((model) => (
-                      <Tooltip key={`${providerId}-${model.apiName}`}>
-                        <TooltipTrigger asChild>
-                          <DropdownMenuItem
-                            className={
-                              selectedModel.provider === providerId &&
-                              selectedModel.name === model.apiName
-                                ? "bg-secondary"
-                                : ""
-                            }
-                            onClick={() => {
-                              const customModelId =
-                                model.type === "custom" ? model.id : undefined;
-                              onModelSelect({
-                                name: model.apiName,
-                                provider: providerId,
-                                customModelId,
-                              });
-                              setOpen(false);
-                            }}
-                          >
-                            <div className="flex justify-between items-start w-full">
-                              <span>{model.displayName}</span>
-                              {model.tag && (
-                                <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-medium">
-                                  {model.tag}
-                                </span>
-                              )}
-                            </div>
-                          </DropdownMenuItem>
-                        </TooltipTrigger>
-                        <TooltipContent side="right">
-                          {model.description}
-                        </TooltipContent>
-                      </Tooltip>
-                    ))}
+                    {models.map((model) => {
+                      const isAvailable = providerId === "openrouter";
+                      return (
+                        <Tooltip key={`${providerId}-${model.apiName}`}>
+                          <TooltipTrigger asChild>
+                            <DropdownMenuItem
+                              className={
+                                selectedModel.provider === providerId &&
+                                  selectedModel.name === model.apiName
+                                  ? "bg-secondary"
+                                  : ""
+                              }
+                              onClick={() => {
+                                if (!isAvailable) return;
+                                const customModelId =
+                                  model.type === "custom" ? model.id : undefined;
+                                onModelSelect({
+                                  name: model.apiName,
+                                  provider: providerId,
+                                  customModelId,
+                                });
+                                setOpen(false);
+                              }}
+                              disabled={!isAvailable}
+                            >
+                              <div className="flex justify-between items-start w-full">
+                                <span>{model.displayName}</span>
+                                 {!isAvailable && (
+                                  <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-medium">
+                                    {'Unavailable'}
+                                  </span>
+                                )}
+                                {model.tag && (
+                                  <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-medium">
+                                    {model.tag}
+                                  </span>
+                                )}
+                              </div>
+                            </DropdownMenuItem>
+                          </TooltipTrigger>
+                          <TooltipContent side="right">
+                            {isAvailable
+                              ? model.description
+                              : "Unavailable – only OpenRouter models are supported right now"}
+                          </TooltipContent>
+                        </Tooltip>
+                      )
+                    })}
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
               );
@@ -313,8 +325,8 @@ export function ModelPicker() {
             {/* Ollama Models SubMenu */}
             <DropdownMenuSub>
               <DropdownMenuSubTrigger
-                disabled={ollamaLoading && !hasOllamaModels} // Disable if loading and no models yet
-                className="w-full font-normal"
+                disabled={(ollamaLoading && !hasOllamaModels) || true} // Disable if loading and no models yet
+                className="w-full font-normal bg-muted"
               >
                 <div className="flex flex-col items-start">
                   <span>Ollama</span>
@@ -323,7 +335,8 @@ export function ModelPicker() {
                       Loading...
                     </span>
                   ) : ollamaError ? (
-                    <span className="text-xs text-red-500">Error loading</span>
+                    <span className="text-xs text-gray-500">Unavailable</span>
+                    // <span className="text-xs text-red-500">Error loading</span>
                   ) : !hasOllamaModels ? (
                     <span className="text-xs text-muted-foreground">
                       None available
@@ -367,7 +380,7 @@ export function ModelPicker() {
                       key={`ollama-${model.modelName}`}
                       className={
                         selectedModel.provider === "ollama" &&
-                        selectedModel.name === model.modelName
+                          selectedModel.name === model.modelName
                           ? "bg-secondary"
                           : ""
                       }
@@ -394,8 +407,8 @@ export function ModelPicker() {
             {/* LM Studio Models SubMenu */}
             <DropdownMenuSub>
               <DropdownMenuSubTrigger
-                disabled={lmStudioLoading && !hasLMStudioModels} // Disable if loading and no models yet
-                className="w-full font-normal"
+                disabled={(lmStudioLoading && !hasLMStudioModels) || true} // Disable if loading and no models yet
+                className="w-full font-normal bg-muted mt-2"
               >
                 <div className="flex flex-col items-start">
                   <span>LM Studio</span>
@@ -404,7 +417,8 @@ export function ModelPicker() {
                       Loading...
                     </span>
                   ) : lmStudioError ? (
-                    <span className="text-xs text-red-500">Error loading</span>
+                    <span className="text-xs text-gray-300">Unavailable</span>
+                    // <span className="text-xs text-red-500">Error loading</span>
                   ) : !hasLMStudioModels ? (
                     <span className="text-xs text-muted-foreground">
                       None available
@@ -448,10 +462,11 @@ export function ModelPicker() {
                       key={`lmstudio-${model.modelName}`}
                       className={
                         selectedModel.provider === "lmstudio" &&
-                        selectedModel.name === model.modelName
+                          selectedModel.name === model.modelName
                           ? "bg-secondary"
                           : ""
                       }
+                      disabled
                       onClick={() => {
                         onModelSelect({
                           name: model.modelName,

@@ -81,7 +81,7 @@ export function HomeChatInput({
               onChange={setInputValue}
               onSubmit={handleCustomSubmit}
               onPaste={handlePaste}
-              placeholder="Ask Dyad to build..."
+              placeholder="Launch..."
               disabled={isStreaming}
               excludeCurrentApp={false}
             />
@@ -104,7 +104,7 @@ export function HomeChatInput({
               <button
                 onClick={handleCustomSubmit}
                 disabled={!inputValue.trim() && attachments.length === 0}
-                className="px-2 py-2 mt-1 mr-2 hover:bg-(--background-darkest) text-(--sidebar-accent-fg) rounded-lg disabled:opacity-50"
+                className="px-2 py-2 mt-1 mr-2 hover:bg-(--background-darkest) text-(--icon-accent) rounded-lg disabled:opacity-50"
                 title="Send message"
               >
                 <SendIcon size={20} />

@@ -41,6 +41,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useCheckName } from "@/hooks/useCheckName";
 import { AppUpgrades } from "@/components/AppUpgrades";
 import { CapacitorControls } from "@/components/CapacitorControls";
+import { log } from "console";
 
 export default function AppDetailsPage() {
   const navigate = useNavigate();
@@ -221,6 +222,7 @@ export default function AppDetailsPage() {
 
   const fullAppPath = appBasePath.replace("$APP_BASE_PATH", selectedApp.path);
 
+
   return (
     <div
       className="relative min-h-screen p-4 w-full"
@@ -236,7 +238,7 @@ export default function AppDetailsPage() {
         Back
       </Button>
 
-      <div className="w-full max-w-2xl mx-auto mt-10 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm relative">
+      <div className="w-full max-w-2xl mx-auto mt-10 p-4 bg-white dark:bg-[#0B1E21] rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm relative">
         <div className="flex items-center mb-3">
           <h2 className="text-2xl font-bold">{selectedApp.name}</h2>
           <Button

@@ -176,6 +176,7 @@ export interface LanguageModelProvider {
   envVarName?: string;
   apiBaseUrl?: string;
   type: "custom" | "local" | "cloud";
+  available?: boolean;
 }
 
 export type LanguageModel =
